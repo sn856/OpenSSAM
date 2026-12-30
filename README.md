@@ -97,6 +97,10 @@ GUI fixes:
 - `Conflicts` and `Summary` lists fill faster
 - the `Configuration`, `Filter`, and `ttest` tabs follow the window size
 
+## Unreleased
+
+- The safety analysis zone limit is raised from 5,575,680 to 20,000,000 zones. Large networks (for example about 30 x 80 km at 50-foot zones) no longer stop with "Safety analysis zone is too large." Results for networks under the old limit are unchanged.
+
 ## Roadmap
 
 - Verify and document a reproducible build

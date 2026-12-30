@@ -162,7 +162,10 @@ void ZoneGrid::ResetGrid(int xMin, int yMin, int xMax, int yMax, int size)
 	m_NXZones = (m_MaxX - m_MinX)/m_ZoneSize; // should make sure > 0
 	m_NYZones = (m_MaxY - m_MinY)/m_ZoneSize; // should make sure > 0
 	m_NZones = m_NXZones*m_NYZones;
-	if(m_NZones > 5575680)//about 500 square miles assuming zones of 50 feet.
+	// Limit raised from 5,575,680 (about 500 square miles of 50-foot zones) to 20,000,000.
+	// A 30.7 x 78.3 km freeway network at 15 m zones needs about 10.7 million zones;
+	// an empty zone costs roughly 100 bytes, so the limit is about 2 GB of memory.
+	if(m_NZones > 20000000)
 		throw SSAMException("Safety analysis zone is too large.");
 
 	m_Zones = std::vector<std::vector<SP_Zone> >(m_NXZones, std::vector<SP_Zone>(m_NYZones, NULL));
